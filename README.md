@@ -106,6 +106,12 @@ favicon 用**内联 data URI**（不产生网络请求）。
 
 ## 待办
 
-- [ ] **替换邮箱**为真实可收件的地址（当前 `privacy@` / `support@annieya.com` 需先开通）
-- [ ] 确认托管位置并上线（见《项目文档》DR-041）
-- [ ] 上架前把页面 URL 填入 App Store Connect
+- [ ] ⚠️ **部署前必须先让 Michael 审阅正文** —— 他 2026-10-08 只做了快速浏览，
+      明确要求「**部署前你再提醒一下我**」。**未获确认不要部署。**
+- [ ] **邮箱待定** —— 正文里写的 `privacy@` / `support@annieya.com` **目前还没有开通**。
+      Michael 说这两天看看，**先不在对话里展开**。
+      上架前必须确认能收信（Apple 不验证邮箱，但用户投诉时会用到）。
+- [ ] **确定托管位置**（见《项目文档》DR-041 的实测对比）——
+      Michael 有 GitHub 账号（QQ 邮箱注册，偶尔登录），倾向可能用 GitHub Pages；
+      **他说「先不部署，不着急」**。
+- [ ] 上架前把两个 URL 填入 App Store Connect（Privacy Policy URL / Support URL）
