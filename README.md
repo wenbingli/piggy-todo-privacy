@@ -1,0 +1,111 @@
+# 小猪待办 · 法务页（隐私政策 / 支持）
+
+> 为 **App Store 上架**准备的公开页面。当前内容对应 **iOS 原生版**（原生版零网络请求、零第三方 SDK）。
+> **本工程与 PWA 工程（`~/projects/piggy-todo`）分离** —— 理由见「为什么单独一个工程」。
+
+## 目录
+
+```
+content/                    ★ 唯一权威源（Markdown）
+├── privacy.zh-CN.md        隐私政策
+└── support.zh-CN.md        支持与帮助（对应 App Store 的 App Support URL）
+public/                     构建产物（HTML，**不要手工编辑**）
+├── index.html
+├── privacy.html            ← 提交给 App Store 的 Privacy Policy URL
+└── support.html            ← 提交给 App Store 的 Support URL
+scripts/
+├── build.py                MD → HTML（含样式与内联图标）
+└── verify-page.cjs         真实浏览器验证（iPhone 视口）
+```
+
+## 常用命令
+
+```bash
+# 构建（需要 markdown 库，见下）
+python3 scripts/build.py
+python3 scripts/build.py --check      # 只校验产物是否最新
+
+# 本地预览
+python3 -m http.server 3200 --directory public
+# 然后浏览器打开 http://127.0.0.1:3200/privacy.html
+
+# 真实浏览器验证（需先起上面的服务）
+E2E_URL=http://127.0.0.1:3200/ node scripts/verify-page.cjs
+```
+
+**依赖**：`markdown`（构建）与 `playwright-core`（验证）。
+两者都**不是运行时依赖** —— 页面本身是纯静态 HTML。
+
+若本机没有 `markdown`，可用隔离环境安装：
+
+```bash
+/Users/liwenbing/.workbuddy/binaries/python/versions/3.13.12/bin/python3 \
+  -m venv /Users/liwenbing/.workbuddy/binaries/python/envs/default
+/Users/liwenbing/.workbuddy/binaries/python/envs/default/bin/pip install markdown
+```
+
+## 三条硬约束（改动时不要破坏）
+
+### 1. Markdown 是唯一权威源
+
+HTML 由脚本生成。**不要手工编辑 `public/*.html`** —— 下次构建会覆盖它。
+
+隐私政策的内容必须与另外两处**一致**：
+
+| 位置 | 内容 |
+|---|---|
+| **本页面** | 完整说明 |
+| **App Store Connect → App 隐私** | 结构化摘要（"营养标签"） |
+| **`PrivacyInfo.xcprivacy`** | 隐私清单（声明所用 API 与数据类型） |
+
+三处不一致会被 Apple 以 **5.1.1** 拒审。单源是保证一致的前提。
+
+### 2. 页面不引用任何外部资源
+
+没有 CDN、没有外部字体、没有外部脚本、**没有任何分析或追踪代码**。
+
+理由有两层：
+- **正当性**：一个隐私政策页自己去追踪访客，是自相矛盾的
+- **审核**：Apple 审核员要在 iPhone 上打开这个 URL，外部资源是额外的失败点，而它们本来就不必要
+
+favicon 用**内联 data URI**（不产生网络请求）。
+
+> ⚠️ 顺带一个坑：`<svg xmlns='http://www.w3.org/2000/svg'>` 会让"扫描外部域名"的 `grep` 出现**假阳性**。
+> XML 命名空间只是标识符，**浏览器永远不会请求它**。要判断是否真的零外部请求，
+> 看运行时网络监听（`verify-page.cjs`），不要只看 grep。
+
+### 3. 构建必须是确定性的
+
+同样的源文件 → 逐字节相同的产物。**不写入构建时间戳**（那会破坏确定性）。
+页面上的「生效日期」是**文档内容**，需要人工维护。
+
+## 为什么单独一个工程
+
+法务页**不放在 PWA 工程里**，理由：
+
+| 理由 | 说明 |
+|---|---|
+| **生命周期不同** | PWA 是过渡形态（原生上线后逐步冻结），而**隐私政策 URL 要长期存活** —— Apple 每次提审都会访问它。放在一起会让"PWA 下线"与"政策链接失效"绑在一起 |
+| **构建耦合** | PWA 的 `build-static.sh` 会**重新生成整个部署目录**，放在那里的文件会被抹掉 |
+| **依赖更少** | 本工程只依赖 `markdown`；PWA 工程有整套前端工具链 |
+
+## 与 App Store 的对应关系
+
+| App Store Connect 字段 | 填什么 |
+|---|---|
+| **Privacy Policy URL** | `<站点>/privacy.html` |
+| **Support URL** | `<站点>/support.html` |
+
+**Apple 对 Privacy Policy URL 的硬要求** —— 后三项是实测/经验中最容易踩的：
+
+1. **必须 HTTPS**
+2. 不得有登录墙
+3. **必须在移动端正常加载**（审核员用 iPhone 看）→ 已由 `verify-page.cjs` 覆盖
+4. 必须**直接显示政策本身**，不能是首页或法务索引页 → 所以 URL 要带文件名，不要只给根路径
+5. 域名要稳定 —— 临时文档链接几个月后可能失效
+
+## 待办
+
+- [ ] **替换邮箱**为真实可收件的地址（当前 `privacy@` / `support@annieya.com` 需先开通）
+- [ ] 确认托管位置并上线（见《项目文档》DR-041）
+- [ ] 上架前把页面 URL 填入 App Store Connect

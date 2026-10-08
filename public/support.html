@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小猪待办 · 支持</title>
+<meta name="description" content="小猪待办的使用帮助与联系方式。">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%233f3f46'/><path d='M9 16.5l5 5 9-11' fill='none' stroke='%23f4f4f5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #656d76;
+  --line: #d8dee4;
+  --accent: #3f3f46;
+  --code-bg: #f6f8fa;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --muted: #8b949e;
+    --line: #30363d;
+    --accent: #d4d4d8;
+    --code-bg: #161b22;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  padding: 0 20px 80px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  max-width: 720px;
+  margin-inline: auto;
+  word-wrap: break-word;
+}
+h1 {
+  font-size: 1.6em;
+  line-height: 1.35;
+  margin: 40px 0 8px;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.2em;
+  line-height: 1.4;
+  margin: 40px 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+h3 { font-size: 1.05em; margin: 28px 0 8px; }
+p { margin: 14px 0; }
+ul, ol { padding-left: 1.4em; margin: 14px 0; }
+li { margin: 6px 0; }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+strong { font-weight: 600; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+blockquote {
+  margin: 16px 0;
+  padding: 2px 16px;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+code {
+  background: var(--code-bg);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+/* 表格：窄屏时允许横向滚动，而不是把页面撑破 */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 18px 0;
+  font-size: 0.95em;
+  display: block;
+  overflow-x: auto;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--code-bg); font-weight: 600; white-space: nowrap; }
+/* 长邮箱等不换行的内容不撑破窄屏 */
+td { word-break: break-word; }
+</style>
+</head>
+<body>
+<h1>小猪待办 · 支持</h1>
+<p><strong>月历、农历与待办三合一。</strong></p>
+<hr>
+<h2>常见问题</h2>
+<h3>提醒没有响，怎么排查？</h3>
+<p>按下面顺序逐项检查，多数情况能在前两步解决：</p>
+<ol>
+<li><strong>App 内的提醒开关是否打开</strong>，且任务填了具体<strong>时间</strong>（不填时间的任务是"全天任务"，无法提醒）</li>
+<li><strong>系统的通知权限</strong>：「设置 → 通知 → 小猪待办」是否允许通知；同时确认「提醒」这一类的开关是打开的</li>
+<li><strong>是否处于专注模式</strong>：专注模式可能屏蔽通知。可在「设置 → 专注模式」中检查</li>
+<li><strong>待提醒清单</strong>：App 的「更多 → 关于」里可以看到当前已登记的提醒条目</li>
+</ol>
+<p><strong>一个已知限制</strong>：iOS 对每个 App 的待排程本地通知有 <strong>64 条上限</strong>，超出部分会被系统静默丢弃（不报错）。小猪待办的做法是只登记<strong>最近约 56 条</strong>提醒，并在每次打开 App 时重新登记一遍。所以如果你很久不打开 App，较远的提醒不会生效 —— <strong>打开一次 App 即可恢复</strong>。</p>
+<h3>数据存在哪里？会不会上传？</h3>
+<p><strong>全部只存在你的 iPhone 上，不会上传到任何地方。</strong></p>
+<p>小猪待办不包含任何网络请求代码 —— 你可以打开飞行模式验证：所有功能与联网时完全一致。</p>
+<p>详见<a href="privacy.html">隐私政策</a>。</p>
+<h3>换手机时怎么把数据迁过去？</h3>
+<p>App 提供导出与导入功能：</p>
+<ol>
+<li>在旧手机打开「更多 → 数据备份 → 导出完整备份」，得到一个 JSON 文件</li>
+<li>把该文件传到新手机（隔空投送、iCloud Drive 等均可）</li>
+<li>在新手机打开「更多 → 数据备份 → 从文件恢复」，选择该文件</li>
+</ol>
+<p>⚠️ 恢复前 App 会自动生成一份当前数据的快照，避免误操作覆盖。</p>
+<h3>怎么删除全部数据？</h3>
+<p>从 iPhone 上卸载小猪待办即可，系统会一并删除 App 的全部本地数据。也可以先导出备份再卸载。</p>
+<h3>农历和节假日能显示到哪一年？</h3>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>覆盖范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>农历</strong></td>
+<td>1990 – 2070 年</td>
+</tr>
+<tr>
+<td><strong>节假日</strong>（法定放假与调休补班）</td>
+<td>2006 – 2026 年</td>
+</tr>
+</tbody>
+</table>
+<p>超出上述范围时，对应位置<strong>留空</strong>，不会显示错误内容（我们遵循的原则是：<strong>错误的农历比没有农历更糟</strong>）。</p>
+<p>关于节假日要特别说明：数据是<strong>国务院公布放假安排后的快照</strong>。国务院通常在每年 11–12 月公布次年安排，因此<strong>新一年的日期在 App 更新前不会显示标记</strong>。这不是故障，是数据的固有节奏。</p>
+<h3>节假日标记的「休」「班」是什么意思？</h3>
+<ul>
+<li><strong>休</strong>（绿色）＝ 放假</li>
+<li><strong>班</strong>（红色）＝ 调休补班（那天要上班）</li>
+</ul>
+<p>颜色与常见的"红休绿班"相反，这是刻意的选择：<strong>与交通灯同构</strong>（绿＝自由休息、红＝受约束要上班）。角标上带有文字，因此不依赖颜色也能读懂。</p>
+<h3>为什么只有 10 月 1 日写着「国庆节」，10 月 2 日没有？</h3>
+<p>假期通常连着放多天，但<strong>节日只有一天</strong>。小猪待办只在<strong>节日当天</strong>显示节日名（如国庆节就是 10 月 1 日），其余假期天数照常显示农历。</p>
+<h3>App 里的任务名为什么会被截断？</h3>
+<p>日历格宽度有限（iPhone 上约 56 点宽）。为了让有限的宽度尽量多显示信息，标题会<strong>按完整的字裁切</strong>（不会出现省略号，也不会切出半个字）。<strong>点击日期打开当日面板即可看到完整标题。</strong></p>
+<h3>支持 Android 或网页版吗？</h3>
+<p>目前只提供 iOS 版本。网页版本处于维护状态，不再新增功能。</p>
+<hr>
+<h2>联系我们</h2>
+<p>有任何问题、建议或发现了 bug，欢迎发邮件至：</p>
+<p><strong>support@annieya.com</strong></p>
+<p>如果报告问题，附上以下信息会很有帮助：</p>
+<ul>
+<li>iPhone 机型与 iOS 版本</li>
+<li>App 版本（可在「更多 → 关于」中看到）</li>
+<li>问题出现的步骤，以及你期望的结果</li>
+</ul>
+<hr>
+<p><em>另见：<a href="privacy.html">隐私政策</a></em></p>
+</body>
+</html>
