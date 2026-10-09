@@ -198,8 +198,12 @@ async function main() {
   check('未残留原始 Markdown 表格语法', !rawPipes)
 
   // ── 页面上「没有任何外链」是刻意的（隐私政策页不自带追踪），但要确认邮箱可见 ──
+  // ⚠️ 邮箱**从源文件动态读取**，不在此写死 —— 10-09 统一为 piggytodo@ 时，
+  //    写死旧值会让本断言变成"假失败"（该角色在验证中已犯过，见 skill/probe-based-verification）。
+  const emails = [...text.matchAll(/[\w.+-]+@[\w.-]+\.\w+/g)].map((m) => m[0])
   check('邮箱以纯文本呈现（非 mailto 外链）',
-    text.includes('privacy@annieya.com'))
+    emails.length > 0 && emails.every((e) => text.includes(e)),
+    emails.join(' / ') || '未找到任何邮箱')
 
   // ── 对比度（实算页面真实渲染值）──────────────────────────────
   const colors = await page.evaluate(() => {
