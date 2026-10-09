@@ -15,7 +15,8 @@ public/                     构建产物（HTML，**不要手工编辑**）
 └── support.html            ← 提交给 App Store 的 Support URL
 scripts/
 ├── build.py                MD → HTML（含样式与内联图标）
-└── verify-page.cjs         真实浏览器验证（iPhone 视口）
+├── verify-page.cjs         真实浏览器验证（iPhone 视口）
+└── check-urls.sh           ★ 提审前检查两个 URL 是否真的能打开
 ```
 
 ## 常用命令
@@ -24,6 +25,10 @@ scripts/
 # 构建（需要 markdown 库，见下）
 python3 scripts/build.py
 python3 scripts/build.py --check      # 只校验产物是否最新
+
+# ★ 提审当天必跑：确认两个 URL 真的能打开
+./scripts/check-urls.sh               # 用默认的 GitHub Pages 地址
+./scripts/check-urls.sh <隐私URL> <支持URL>   # 或指定别的地址
 
 # 本地预览
 python3 -m http.server 3200 --directory public
@@ -106,12 +111,17 @@ favicon 用**内联 data URI**（不产生网络请求）。
 
 ## 待办
 
-- [ ] ⚠️ **部署前必须先让 Michael 审阅正文** —— 他 2026-10-08 只做了快速浏览，
-      明确要求「**部署前你再提醒一下我**」。**未获确认不要部署。**
-- [ ] **邮箱待定** —— 正文里写的 `privacy@` / `support@annieya.com` **目前还没有开通**。
-      Michael 说这两天看看，**先不在对话里展开**。
-      上架前必须确认能收信（Apple 不验证邮箱，但用户投诉时会用到）。
-- [ ] **确定托管位置**（见《项目文档》DR-041 的实测对比）——
-      Michael 有 GitHub 账号（QQ 邮箱注册，偶尔登录），倾向可能用 GitHub Pages；
-      **他说「先不部署，不着急」**。
-- [ ] 上架前把两个 URL 填入 App Store Connect（Privacy Policy URL / Support URL）
+- [x] ~~**部署前必须先让 Michael 审阅正文**~~ —— **2026-10-09 已完成**：
+      生效日期定为 2026-10-09，编辑用的括号备注全部去掉，他确认「内容可以」。
+- [x] ~~**邮箱待定**~~ —— **2026-10-09 已定**：`piggytodo@annieya.com`
+      （阿里云企业邮箱子账号，实测 `RCPT TO → 250 Rcpt Ok`）。⚠️ 这两个地址是**转发到个人邮箱**的，
+      公开出来的产品名不构成风险（App Store 开发者名是法定姓名，不是邮箱前缀）。
+- [x] ~~**确定托管位置**~~ —— **2026-10-09 定为 GitHub Pages**。
+      ⚠️ **必须是公开仓库**：GitHub 官方明确「使用 GitHub Free 时仓库必须为public」
+      （免费账号不能用私有仓库开 Pages，Pro 需 ¥4/月）。
+      本仓库已确认无敏感信息（邮箱本身即公开的对外联系方式）。
+- [ ] **在GitHub 网页上启用 Pages**（Michael 操作）：仓库 `wenbingli/piggy-todo-privacy`
+      → Settings → Code and automation → Pages → Source 选 `main` 分支、目录 `/public` → Save
+- [ ] **把两个 URL 填入 App Store Connect**（Privacy Policy URL / Support URL）
+- [ ] ⚠️ **提审当天必跑 `./scripts/check-urls.sh`** —— GitHub Pages 国内可达性不稳定，
+      URL 打不开是 Apple **直接拒审**且**不提前通知**的触发条件。
