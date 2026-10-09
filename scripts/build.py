@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-构建静态站点：`content/*.md` → `public/*.html`
+构建静态站点：`content/*.md` → `docs/*.html`
 
 设计要点（都有理由，勿随手改）：
 
@@ -22,7 +22,7 @@
    "显示政策本身，而不是首页或法律索引页"。多余的导航反而增加被误判的风险。
 
 用法：
-    python3 scripts/build.py            # 生成到 public/
+    python3 scripts/build.py            # 生成到 docs/
     python3 scripts/build.py --check    # 只校验产物是否为最新（不写文件）
 """
 
@@ -38,7 +38,16 @@ except ImportError:
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTENT = ROOT / 'content'
-PUBLIC = ROOT / 'public'
+
+# 输出目录名，**必须是 `docs` 而不能是 `public`**（2026-10-09 实测）：
+# GitHub Pages 免费版在Settings → Pages 里，Deploy from a branch 的目录
+# **只提供两个预设选项** —— `/ (root)` 与 `/docs`，**没有任意子目录的自定义项**。
+# ⇒ 要么产物在仓库根，要么在 `docs/`。选 `docs` 的原因：
+# 产物（HTML）放根目录会与README、content/、scripts/ 混在一起，
+# 且根目录一旦被当作站点根，GitHub 会**默认跑 Jekyll**去渲染 README。
+OUT = ROOT / 'docs'
+# 旧名兼容：2026-10-09 之前叫 `public/`
+LEGACY_OUT = ROOT / 'public'
 
 # 输出名 → (源文件, 页面标题, 页面描述)
 PAGES = {
@@ -216,7 +225,7 @@ def build_page(name: str, check_only: bool) -> tuple[bool, str]:
         body=render(md_text).rstrip(),
     )
 
-    out = PUBLIC / f'{name}.html'
+    out = OUT / f'{name}.html'
     if check_only:
         if not out.exists():
             return False, f'{out.relative_to(ROOT)} 不存在（需运行构建）'
@@ -250,7 +259,7 @@ def write_index(check_only: bool) -> tuple[bool, str]:
             '</ul>'
         ),
     )
-    out = PUBLIC / 'index.html'
+    out = OUT / 'index.html'
     if check_only:
         if not out.exists():
             return False, f'{out.relative_to(ROOT)} 不存在（需运行构建）'

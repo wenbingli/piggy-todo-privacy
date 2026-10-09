@@ -9,7 +9,7 @@
 content/                    ★ 唯一权威源（Markdown）
 ├── privacy.zh-CN.md        隐私政策
 └── support.zh-CN.md        支持与帮助（对应 App Store 的 App Support URL）
-public/                     构建产物（HTML，**不要手工编辑**）
+docs/                       构建产物（HTML，**不要手工编辑**）
 ├── index.html
 ├── privacy.html            ← 提交给 App Store 的 Privacy Policy URL
 └── support.html            ← 提交给 App Store 的 Support URL
@@ -31,7 +31,7 @@ python3 scripts/build.py --check      # 只校验产物是否最新
 ./scripts/check-urls.sh <隐私URL> <支持URL>   # 或指定别的地址
 
 # 本地预览
-python3 -m http.server 3200 --directory public
+python3 -m http.server 3200 --directory docs
 # 然后浏览器打开 http://127.0.0.1:3200/privacy.html
 
 # 真实浏览器验证（需先起上面的服务）
@@ -53,7 +53,7 @@ E2E_URL=http://127.0.0.1:3200/ node scripts/verify-page.cjs
 
 ### 1. Markdown 是唯一权威源
 
-HTML 由脚本生成。**不要手工编辑 `public/*.html`** —— 下次构建会覆盖它。
+HTML 由脚本生成。**不要手工编辑 `docs/*.html`** —— 下次构建会覆盖它。
 
 隐私政策的内容必须与另外两处**一致**：
 
@@ -121,7 +121,10 @@ favicon 用**内联 data URI**（不产生网络请求）。
       （免费账号不能用私有仓库开 Pages，Pro 需 ¥4/月）。
       本仓库已确认无敏感信息（邮箱本身即公开的对外联系方式）。
 - [ ] **在GitHub 网页上启用 Pages**（Michael 操作）：仓库 `wenbingli/piggy-todo-privacy`
-      → Settings → Code and automation → Pages → Source 选 `main` 分支、目录 `/public` → Save
+      → Settings → Code and automation → Pages → Source 选 `main` 分支、目录 **`/docs`** → Save
+
+⚠️ **目录只有两个选项**（实测）：`/ (root)` 与 `/docs`，**没有自定义子目录**。
+      选 `/docs` 是因为产物不该和 `content/`、`scripts/` 混在仓库根。
 - [ ] **把两个 URL 填入 App Store Connect**（Privacy Policy URL / Support URL）
 - [ ] ⚠️ **提审当天必跑 `./scripts/check-urls.sh`** —— GitHub Pages 国内可达性不稳定，
       URL 打不开是 Apple **直接拒审**且**不提前通知**的触发条件。

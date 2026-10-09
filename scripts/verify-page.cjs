@@ -12,7 +12,7 @@
  *   node scripts/verify-page.cjs                     # 需先起静态服务（见下）
  *   E2E_URL=http://127.0.0.1:3200/ node scripts/verify-page.cjs
  *
- * 起服务：cd 项目根 && python3 -m http.server 3200 --directory public
+ * 起服务：cd 项目根 && python3 -m http.server 3200 --directory docs
  */
 
 const path = require('node:path')
@@ -74,7 +74,7 @@ async function main() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
   } catch (e) {
     console.error(`[致命] 静态服务不可达：${BASE}（${e.message}）`)
-    console.error(`       请先起服务：cd ${ROOT} && python3 -m http.server 3200 --directory public`)
+    console.error(`       请先起服务：cd ${ROOT} && python3 -m http.server 3200 --directory docs`)
     process.exit(2)
   }
 
