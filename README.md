@@ -120,11 +120,63 @@ favicon 用**内联 data URI**（不产生网络请求）。
       ⚠️ **必须是公开仓库**：GitHub 官方明确「使用 GitHub Free 时仓库必须为public」
       （免费账号不能用私有仓库开 Pages，Pro 需 ¥4/月）。
       本仓库已确认无敏感信息（邮箱本身即公开的对外联系方式）。
-- [ ] **在GitHub 网页上启用 Pages**（Michael 操作）：仓库 `wenbingli/piggy-todo-privacy`
-      → Settings → Code and automation → Pages → Source 选 `main` 分支、目录 **`/docs`** → Save
-
-⚠️ **目录只有两个选项**（实测）：`/ (root)` 与 `/docs`，**没有自定义子目录**。
-      选 `/docs` 是因为产物不该和 `content/`、`scripts/` 混在仓库根。
+- [x] **GitHub Pages 已启用并实测可用** —— 2026-10-09 部署完成，
+      `privacy.html` / `support.html` 均返回 **200**，内容已读回核实（生效日期 / 邮箱 / 零外部资源）。
+      ⚠️ 部署踩了一个**静默失败**的坑，见下方「部署要点（2026-10-09 实测）」。
 - [ ] **把两个 URL 填入 App Store Connect**（Privacy Policy URL / Support URL）
+      —— URL 已实测可用，**但要等Mac mini 到手、账号建成、有App 记录后才能填**（C3）。
 - [ ] ⚠️ **提审当天必跑 `./scripts/check-urls.sh`** —— GitHub Pages 国内可达性不稳定，
       URL 打不开是 Apple **直接拒审**且**不提前通知**的触发条件。
+
+---
+
+## 部署要点（2026-10-09 实测，踩过一个静默失败的坑）
+
+线上地址：
+
+```
+隐私政策https://wenbingli.github.io/piggy-todo-privacy/privacy.html
+支持页    https://wenbingli.github.io/piggy-todo-privacy/support.html
+```
+
+### ⚠️ 坑一：目录只有 `/ (root)` 与 `/docs` 两个选项（不是自定义子目录）
+
+第一次部署把 Source 目录设成了 `/ (root)`，于是：
+
+- **站点根 = 仓库根**
+- GitHub **默认跑 Jekyll**，把仓库根的 `README.md` 渲染成了首页
+- 真正的页面在 `/public/` 下面，而 Apple 需要的是 `/privacy.html` → **404**
+
+⇒ **这是静默失败**：GitHub 不报错、站点也能打开（返回 200），只是打开了错的东西。
+**只看"站点能不能打开"会得出"部署成功了"的错误结论。**
+
+**正确做法**：Source 选 `Deploy from a branch`、分支 `main`、目录 **`/docs`**。
+因此产物目录叫 `docs/` 而非 `public/` —— 这是被GitHub 的选项逼出来的，不是命名偏好。
+另有 `docs/.nojekyll`，作用是让 GitHub **不跑 Jekyll**、原样发布 HTML（双保险）。
+
+### ⚠️ 坑二：`raw.githubusercontent.com` 在国内连不通
+
+实测 `SSL_ERROR_SYSCALL`（而 `github.io` 同时可用 0.78s）⇒ **GitHub 各域名在国内表现不一致**。
+所以验证内容时**不要用 raw 域名**，用 `github.io` 的真实页面 URL，或GitHub API。
+
+### 判断部署是否真的成功（不要只看状态码）
+
+```bash
+./scripts/check-urls.sh
+```
+
+它做两件事：① 测能否连通；② **读回内容并确认是政策页而非 404 页**。
+两个页面用**不同**的特征词（隐私政策 = `生效日期`，支持页 = `联系我们`）——
+第一版对两页用同一个词，导致支持页被误判失败。
+
+### 以后怎么更新
+
+```bash
+# 改 content/*.md 之后
+python3 scripts/build.py     # 生成到 docs/
+python3 scripts/build.py --check   # 确认产物与源文件一致
+git add -A && git commit -m "..." && git push   # 推完等 1~10 分钟自动部署
+```
+
+⚠️ **改完 `content/` 一定要重跑 `build.py` 再提交** —— 仓库里提交的是构建产物，
+不重跑就会出现"源文件新、线上页面旧"。
