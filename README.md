@@ -180,3 +180,26 @@ git add -A && git commit -m "..." && git push   # 推完等 1~10 分钟自动部
 
 ⚠️ **改完 `content/` 一定要重跑 `build.py` 再提交** —— 仓库里提交的是构建产物，
 不重跑就会出现"源文件新、线上页面旧"。
+
+---
+
+## 例外：`docs/share.html`（分享落地页，手工维护）
+
+`share.html` **不走 `build.py`**，是手写的静态页。理由：
+
+- 它存在的目的**不是给人读条款，而是给 IM 抓 og 标签**：微信/QQ 分享卡片上的
+  配图、标题、描述全部来自被分享页面的 `og:*`，而不是 App 传过去的预览信息。
+- App Store 页面自己的 `og:image` 是 Apple 的占位图（`Placeholder.mill/1200x630wa.jpg`），
+  落到微信里会显示成 **App Store 的图标**；描述也是一句模板文案。
+  ⇒ 想让卡片显示小猪的图标和我们自己的介绍，只能让分享链接指向我们自己的页面。
+- 法务页的模板（纯正文、无外链、无图）不适合它：这个页需要图标、按钮和 og 元信息。
+
+改动它之后**不需要**跑 `build.py`，但**必须**重新验证线上：
+
+```bash
+curl -s "https://wenbingli.github.io/piggy-todo-privacy/share.html?x=$(date +%s)" \
+  | grep -E 'og:(title|description|image)'
+```
+
+⚠️ 微信会缓存卡片信息。改了 `og:*` 之后若真机上仍是旧样式，把分享链接加一个
+`?v=2` 这样的查询串即可绕过缓存（App 侧改 `Compliance.shareURL` 一处）。
